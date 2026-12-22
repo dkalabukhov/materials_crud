@@ -86,6 +86,11 @@
     {% for material in materials %}
     <article class="material-card">
         <h2>{{ material.material_name }}</h2>
+        {% if material.description is not None %}
+        <p>Описание: {{ material.description }}</p>
+        {% else %}
+        <p>Описание отсутствует</p>
+        {% endif %}
         <p>Тип материала: {{ material.material_type.material_type }}</p>
         <p>Цена: {{ material.price }}</p>
         <p>Остаток: {{ material.store_quantity }}</p>
