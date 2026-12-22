@@ -9,6 +9,10 @@ from .forms import MaterialForm, SupplierForm
 from .models import Material, MaterialSupplier, MaterialType, Supplier
 
 
+def home(request):
+    return render(request, 'home.html')
+
+
 def calculate_minimum_purchase(
     minimum_quantity,
     stock_quantity,
@@ -220,8 +224,21 @@ def material_delete(request, pk):
 
 
 def supplier_list(request):
-    suppliers = Supplier.objects.all().order_by('supplier_name')
-    return render(request, 'supplier_list.html', {'suppliers': suppliers})
+    supplier_search = request.GET.get('supplier_search', '').strip()
+    suppliers = Supplier.objects.all()
+
+    if supplier_search:
+        suppliers = suppliers.filter(supplier_name__icontains=supplier_search)
+
+    suppliers = suppliers.order_by('supplier_name')
+    return render(
+        request,
+        'supplier_list.html',
+        {
+            'suppliers': suppliers,
+            'supplier_search': supplier_search,
+        },
+    )
 
 
 def supplier_create(request):

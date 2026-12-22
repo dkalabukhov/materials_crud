@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Управление материалами</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'catalog/styles.css' %}">
+</head>
+
+<body>
+    <main class="home-card">
+        <h1>Управление материалами</h1>
+        <p>Выберите раздел для продолжения.</p>
+
+        <div class="home-actions">
+            <a class="button" href="{% url 'material_list' %}">Материалы</a>
+            <a class="button secondary-button" href="{% url 'supplier_list' %}">Поставщики</a>
+        </div>
+    </main>
+</body>
+
+</html>

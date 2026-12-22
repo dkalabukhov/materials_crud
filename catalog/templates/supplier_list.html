@@ -17,6 +17,18 @@
         </div>
     </div>
 
+    <form class="filters" method="get">
+        <label for="supplier_search">Поиск по имени поставщика:</label>
+        <input
+            type="search"
+            name="supplier_search"
+            id="supplier_search"
+            value="{{ supplier_search }}"
+            placeholder="Введите имя поставщика"
+        >
+        <button type="submit">Найти</button>
+    </form>
+
     {% for supplier in suppliers %}
     <article class="material-card">
         <h2>{{ supplier.supplier_name }}</h2>
