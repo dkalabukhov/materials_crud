@@ -3,7 +3,24 @@ from django import forms
 from .models import Material
 
 
+UNIT_CHOICES = (
+    ('', 'Выберите единицу измерения'),
+    ('кг', 'Килограммы (кг)'),
+    ('г', 'Граммы (г)'),
+    ('л', 'Литры (л)'),
+    ('м', 'Метры (м)'),
+    ('см', 'Сантиметры (см)'),
+    ('шт', 'Штуки (шт)'),
+    ('упак.', 'Упаковки (упак.)'),
+)
+
+
 class MaterialForm(forms.ModelForm):
+    material_name = forms.CharField(
+        label='Название материала',
+        max_length=255,
+        required=True,
+    )
     price = forms.DecimalField(
         label='Цена',
         max_digits=10,
@@ -14,6 +31,21 @@ class MaterialForm(forms.ModelForm):
     minimal_quantity = forms.IntegerField(
         label='Минимальное количество',
         min_value=0,
+        required=False,
+    )
+    store_quantity = forms.IntegerField(
+        label='Количество на складе',
+        min_value=0,
+        required=False,
+    )
+    quantity_per_package = forms.IntegerField(
+        label='Количество в упаковке',
+        min_value=1,
+        required=False,
+    )
+    unit = forms.ChoiceField(
+        label='Единица измерения',
+        choices=UNIT_CHOICES,
         required=False,
     )
 

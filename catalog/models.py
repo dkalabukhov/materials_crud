@@ -14,6 +14,9 @@ class MaterialType(models.Model):
         managed = False
         db_table = 'material_types'
 
+    def __str__(self):
+        return self.material_type or ''
+
 
 class Material(models.Model):
     id = models.AutoField(primary_key=True)

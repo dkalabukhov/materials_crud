@@ -4,10 +4,17 @@
 <head>
     <meta charset="UTF-8">
     <title>Список материалов</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'catalog/styles.css' %}">
 </head>
 
 <body>
-    <form method="GET">
+    <div class="toolbar">
+        <h1>Список материалов</h1>
+        <a class="button" href="{% url 'material_create' %}">Добавить материал</a>
+    </div>
+
+    <form class="filters" method="GET">
         <label for="search">Поиск:</label>
         <input
             type="search"
@@ -60,7 +67,7 @@
         <button type="submit">Применить</button>
     </form>
         {% if page_obj.paginator.num_pages > 1 %}
-    <nav aria-label="Пагинация материалов">
+    <nav class="pagination" aria-label="Пагинация материалов">
         {% if page_obj.has_previous %}
         <a href="?page={{ page_obj.previous_page_number }}&search={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&sort={{ selected_sort|urlencode }}">
             Назад
@@ -77,10 +84,12 @@
     </nav>
     {% endif %}
     {% for material in materials %}
-    <h3>{{ material.material_name }}</h3>
-    <p>Тип материала: {{ material.material_type.material_type }}</p>
-    <p>Цена: {{ material.price }}</p>
-    <p>Остаток: {{ material.store_quantity }}</p>
+    <article class="material-card">
+        <h2>{{ material.material_name }}</h2>
+        <p>Тип материала: {{ material.material_type.material_type }}</p>
+        <p>Цена: {{ material.price }}</p>
+        <p>Остаток: {{ material.store_quantity }}</p>
+    </article>
     {% endfor %}
 </body>
 

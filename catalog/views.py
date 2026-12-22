@@ -1,6 +1,7 @@
 from django.db.models import Q
 from django.core.paginator import Paginator
-from django.shortcuts import render
+from django.shortcuts import redirect, render
+from .forms import MaterialForm
 from .models import Material, MaterialType
 
 
@@ -47,3 +48,15 @@ def material_list(request):
     }
 
     return render(request, 'material_list.html', context)
+
+
+def material_create(request):
+    if request.method == 'POST':
+        form = MaterialForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('material_list')
+    else:
+        form = MaterialForm()
+
+    return render(request, 'material_form.html', {'form': form})
