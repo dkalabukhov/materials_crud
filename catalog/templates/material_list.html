@@ -59,13 +59,29 @@
 
         <button type="submit">Применить</button>
     </form>
+        {% if page_obj.paginator.num_pages > 1 %}
+    <nav aria-label="Пагинация материалов">
+        {% if page_obj.has_previous %}
+        <a href="?page={{ page_obj.previous_page_number }}&search={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&sort={{ selected_sort|urlencode }}">
+            Назад
+        </a>
+        {% endif %}
+
+        <span>Страница {{ page_obj.number }} из {{ page_obj.paginator.num_pages }}</span>
+
+        {% if page_obj.has_next %}
+        <a href="?page={{ page_obj.next_page_number }}&search={{ search_query|urlencode }}&type={{ selected_type|urlencode }}&sort={{ selected_sort|urlencode }}">
+            Вперёд
+        </a>
+        {% endif %}
+    </nav>
+    {% endif %}
     {% for material in materials %}
     <h3>{{ material.material_name }}</h3>
     <p>Тип материала: {{ material.material_type.material_type }}</p>
     <p>Цена: {{ material.price }}</p>
     <p>Остаток: {{ material.store_quantity }}</p>
     {% endfor %}
-
 </body>
 
 </html>

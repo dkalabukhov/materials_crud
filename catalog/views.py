@@ -1,4 +1,5 @@
 from django.db.models import Q
+from django.core.paginator import Paginator
 from django.shortcuts import render
 from .models import Material, MaterialType
 
@@ -31,10 +32,14 @@ def material_list(request):
     order_by = sort_options.get(sort, 'material_name')
     materials = materials.order_by(order_by)
 
+    paginator = Paginator(materials, 15)
+    page_obj = paginator.get_page(request.GET.get('page'))
+
     material_types = MaterialType.objects.all()
 
     context = {
-        'materials': materials,
+        'materials': page_obj,
+        'page_obj': page_obj,
         'material_types': material_types,
         'selected_type': selected_type,
         'selected_sort': sort,
