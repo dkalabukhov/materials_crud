@@ -3,14 +3,14 @@
 
 <head>
     <meta charset="UTF-8">
-    <title>Добавить материал</title>
+    <title>{% if material %}Редактировать материал{% else %}Добавить материал{% endif %}</title>
     {% load static %}
     <link rel="stylesheet" href="{% static 'catalog/styles.css' %}">
 </head>
 
 <body>
     <div class="toolbar">
-        <h1>Добавить материал</h1>
+        <h1>{% if material %}Редактировать материал{% else %}Добавить материал{% endif %}</h1>
         <a href="{% url 'material_list' %}">К списку материалов</a>
     </div>
 

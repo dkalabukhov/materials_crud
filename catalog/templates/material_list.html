@@ -89,6 +89,7 @@
         <p>Тип материала: {{ material.material_type.material_type }}</p>
         <p>Цена: {{ material.price }}</p>
         <p>Остаток: {{ material.store_quantity }}</p>
+        <a href="{% url 'material_edit' material.pk %}">Редактировать</a>
     </article>
     {% endfor %}
 </body>
