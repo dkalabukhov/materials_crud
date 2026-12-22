@@ -1,8 +1,8 @@
-from django.db.models import Q
+from django.db.models import Prefetch, Q
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
 from .forms import MaterialForm
-from .models import Material, MaterialType
+from .models import Material, MaterialSupplier, MaterialType, Supplier
 
 
 def material_list(request):
@@ -19,7 +19,13 @@ def material_list(request):
         '-price': '-price',
     }
 
-    materials = Material.objects.all()
+    materials = Material.objects.prefetch_related(
+        Prefetch(
+            'materialsupplier_set',
+            queryset=MaterialSupplier.objects.select_related('supplier'),
+            to_attr='supplier_links',
+        )
+    )
 
     if selected_type:
         materials = materials.filter(material_type_id=selected_type)
@@ -64,6 +70,21 @@ def material_create(request):
 
 def material_edit(request, pk):
     material = get_object_or_404(Material, pk=pk)
+    supplier_search = request.GET.get('supplier_search', '').strip()
+    material_suppliers = (
+        MaterialSupplier.objects
+        .filter(material=material)
+        .select_related('supplier')
+        .order_by('supplier__supplier_name')
+    )
+    linked_supplier_ids = material_suppliers.values_list('supplier_id', flat=True)
+    available_suppliers = Supplier.objects.exclude(id__in=linked_supplier_ids)
+
+    if supplier_search:
+        available_suppliers = available_suppliers.filter(
+            supplier_name__icontains=supplier_search
+        )
+    available_suppliers = available_suppliers.order_by('supplier_name')
 
     if request.method == 'POST':
         form = MaterialForm(request.POST, instance=material)
@@ -73,4 +94,42 @@ def material_edit(request, pk):
     else:
         form = MaterialForm(instance=material)
 
-    return render(request, 'material_form.html', {'form': form, 'material': material})
+    return render(
+        request,
+        'material_form.html',
+        {
+            'form': form,
+            'material': material,
+            'material_suppliers': material_suppliers,
+            'available_suppliers': available_suppliers,
+            'supplier_search': supplier_search,
+        },
+    )
+
+
+def material_supplier_add(request, pk):
+    material = get_object_or_404(Material, pk=pk)
+
+    if request.method == 'POST':
+        supplier = get_object_or_404(
+            Supplier,
+            pk=request.POST.get('supplier_id'),
+        )
+        MaterialSupplier.objects.get_or_create(
+            material=material,
+            supplier=supplier,
+        )
+
+    return redirect('material_edit', pk=material.pk)
+
+
+def material_supplier_remove(request, pk, supplier_id):
+    material = get_object_or_404(Material, pk=pk)
+
+    if request.method == 'POST':
+        MaterialSupplier.objects.filter(
+            material=material,
+            supplier_id=supplier_id,
+        ).delete()
+
+    return redirect('material_edit', pk=material.pk)

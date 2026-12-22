@@ -21,6 +21,51 @@
         <button type="submit">Сохранить</button>
     </form>
 
+    {% if material %}
+    <section class="form-card">
+        <h2>Поставщики материала</h2>
+
+        {% for material_supplier in material_suppliers %}
+        <div class="supplier-row">
+            {{ material_supplier.supplier.supplier_name }}
+            <form method="post" action="{% url 'material_supplier_remove' material.pk material_supplier.supplier.pk %}">
+                {% csrf_token %}
+                <button type="submit">Удалить</button>
+            </form>
+        </div>
+        {% empty %}
+        <p>Поставщики ещё не добавлены.</p>
+        {% endfor %}
+
+        <h3>Добавить поставщика</h3>
+        <form method="get" action="{% url 'material_edit' material.pk %}">
+            <label for="supplier_search">Поиск по наименованию:</label>
+            <input
+                type="search"
+                name="supplier_search"
+                id="supplier_search"
+                value="{{ supplier_search }}"
+                placeholder="Введите название поставщика"
+            >
+            <button type="submit">Найти</button>
+        </form>
+
+        <form method="post" action="{% url 'material_supplier_add' material.pk %}">
+            {% csrf_token %}
+            <label for="supplier_id">Поставщик:</label>
+            <select name="supplier_id" id="supplier_id" required>
+                <option value="">Выберите поставщика</option>
+                {% for supplier in available_suppliers %}
+                <option value="{{ supplier.pk }}">{{ supplier.supplier_name }}</option>
+                {% empty %}
+                <option value="">Подходящих поставщиков нет</option>
+                {% endfor %}
+            </select>
+            <button type="submit">Добавить поставщика</button>
+        </form>
+    </section>
+    {% endif %}
+
     <a href="{% url 'material_list' %}">Вернуться к списку материалов</a>
 </body>
 

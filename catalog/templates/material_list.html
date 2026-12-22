@@ -94,6 +94,14 @@
         <p>Тип материала: {{ material.material_type.material_type }}</p>
         <p>Цена: {{ material.price }}</p>
         <p>Остаток: {{ material.store_quantity }}</p>
+        <p>
+            <strong>Поставщики:</strong>
+            {% for material_supplier in material.supplier_links %}
+                {{ material_supplier.supplier.supplier_name }}{% if not forloop.last %}, {% endif %}
+            {% empty %}
+                не указаны
+            {% endfor %}
+        </p>
         <a href="{% url 'material_edit' material.pk %}">Редактировать</a>
     </article>
     {% endfor %}

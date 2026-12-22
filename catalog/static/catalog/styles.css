@@ -127,6 +127,27 @@ button:hover,
     margin: 0 0 16px;
 }
 
+.supplier-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 10px;
+    padding: 10px 12px;
+    border: 1px solid #dce3ef;
+    border-radius: 6px;
+}
+
+.supplier-row form {
+    margin: 0;
+}
+
+.supplier-row button {
+    padding: 7px 12px;
+    background: #b42318;
+    font-size: 13px;
+}
+
 .form-card textarea {
     min-height: 110px;
     resize: vertical;
