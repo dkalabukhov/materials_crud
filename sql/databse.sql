@@ -87,6 +87,7 @@ CREATE TABLE
         id SERIAL PRIMARY KEY,
         material_type VARCHAR(255) UNIQUE
     );
+
 INSERT INTO
     material_types (material_type)
 SELECT DISTINCT
@@ -103,6 +104,7 @@ CREATE TABLE
         rating INT,
         working_date DATE
     );
+
 INSERT INTO
     suppliers (
         supplier_name,
@@ -119,6 +121,7 @@ SELECT
     working_date
 FROM
     suppliers_import;
+
 CREATE TABLE
     materials (
         id SERIAL PRIMARY KEY,
@@ -131,6 +134,7 @@ CREATE TABLE
         quantity_per_package INT,
         unit VARCHAR(10)
     );
+
 INSERT INTO
     materials (
         material_name,
@@ -171,3 +175,6 @@ FROM
     materials_suppliers_import mi
     JOIN materials mt ON mi.material_name = mt.material_name
     JOIN suppliers su ON mi.supplier_name = su.supplier_name;
+
+ALTER TABLE materials
+ADD COLUMN description TEXT;

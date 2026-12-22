@@ -17,6 +17,7 @@ class MaterialType(models.Model):
 
 class Material(models.Model):
     id = models.AutoField(primary_key=True)
+    description = models.TextField(blank=True, null=True)
     material_name = models.CharField(
         unique=True,
         max_length=255,
