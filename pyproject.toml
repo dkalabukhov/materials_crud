@@ -7,7 +7,11 @@ authors = [
     { name = "dkalabukhov", email = "daniil.kalabukhov@gmail.com" }
 ]
 requires-python = ">=3.14"
-dependencies = []
+dependencies = [
+    "django>=6.1.4",
+    "psycopg[binary]>=3.3.10",
+    "python-dotenv>=1.2.4",
+]
 
 [project.scripts]
 materials-crud = "materials_crud:main"
