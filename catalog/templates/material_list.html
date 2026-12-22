@@ -1,0 +1,62 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Список материалов</title>
+</head>
+
+<body>
+    <form method="GET">
+        <label for="type">Тип материала:</label>
+
+        <select name="type" id="type">
+            <option value="">Все типы</option>
+
+            {% for material_type in material_types %}
+            <option value="{{ material_type.id }}" {% if selected_type == material_type.id|stringformat:"s" %}selected{% endif %}>
+                {{ material_type.material_type }}
+            </option>
+            {% endfor %}
+        </select>
+
+        <label for="sort">Сортировка:</label>
+
+        <select name="sort" id="sort">
+            <option value="material_name" {% if selected_sort == 'material_name' %}selected{% endif %}>
+                По названию (А-Я)
+            </option>
+
+            <option value="-material_name" {% if selected_sort == '-material_name' %}selected{% endif %}>
+                По названию (Я-А)
+            </option>
+
+            <option value="store_quantity" {% if selected_sort == 'store_quantity' %}selected{% endif %}>
+                По остатку (по возрастанию)
+            </option>
+
+            <option value="-store_quantity" {% if selected_sort == '-store_quantity' %}selected{% endif %}>
+                По остатку (по убыванию)
+            </option>
+
+            <option value="price" {% if selected_sort == 'price' %}selected{% endif %}>
+                По цене (по возрастанию)
+            </option>
+
+            <option value="-price" {% if selected_sort == '-price' %}selected{% endif %}>
+                По цене (по убыванию)
+            </option>
+        </select>
+
+        <button type="submit">Применить</button>
+    </form>
+    {% for material in materials %}
+    <h3>{{ material.material_name }}</h3>
+    <p>Тип материала: {{ material.material_type.material_type }}</p>
+    <p>Цена: {{ material.price }}</p>
+    <p>Остаток: {{ material.store_quantity }}</p>
+    {% endfor %}
+
+</body>
+
+</html>
