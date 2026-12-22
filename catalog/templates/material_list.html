@@ -8,6 +8,15 @@
 
 <body>
     <form method="GET">
+        <label for="search">Поиск:</label>
+        <input
+            type="search"
+            name="search"
+            id="search"
+            value="{{ search_query }}"
+            placeholder="Название или описание"
+        >
+
         <label for="type">Тип материала:</label>
 
         <select name="type" id="type">
