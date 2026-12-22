@@ -148,6 +148,10 @@ button:hover,
     font-size: 13px;
 }
 
+.calculation-error {
+    color: #b42318;
+}
+
 .form-card textarea {
     min-height: 110px;
     resize: vertical;

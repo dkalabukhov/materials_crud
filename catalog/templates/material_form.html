@@ -23,6 +23,22 @@
 
     {% if material %}
     <section class="form-card">
+        <h2>Минимальная закупка</h2>
+        {% if purchase_calculation.is_valid %}
+            {% if purchase_calculation.needs_purchase %}
+            <p>Нехватка материала: {{ purchase_calculation.shortage }}</p>
+            <p>Необходимое количество упаковок: {{ purchase_calculation.packages }}</p>
+            <p>Объём закупки: {{ purchase_calculation.purchase_quantity }}</p>
+            <p>Итоговая стоимость: {{ purchase_calculation.purchase_cost|floatformat:2 }} ₽</p>
+            {% else %}
+            <p>Закупка не требуется: складского остатка достаточно.</p>
+            {% endif %}
+        {% else %}
+        <p class="calculation-error">{{ purchase_calculation.error }}</p>
+        {% endif %}
+    </section>
+
+    <section class="form-card">
         <h2>Поставщики материала</h2>
 
         {% for material_supplier in material_suppliers %}
