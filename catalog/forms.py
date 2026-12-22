@@ -1,6 +1,6 @@
 from django import forms
 
-from .models import Material
+from .models import Material, Supplier
 
 
 UNIT_CHOICES = (
@@ -73,4 +73,26 @@ class MaterialForm(forms.ModelForm):
         }
         widgets = {
             'description': forms.Textarea(),
+        }
+
+
+class SupplierForm(forms.ModelForm):
+    class Meta:
+        model = Supplier
+        fields = [
+            'supplier_name',
+            'supplier_type',
+            'inn',
+            'rating',
+            'working_date',
+        ]
+        labels = {
+            'supplier_name': 'Название поставщика',
+            'supplier_type': 'Тип поставщика',
+            'inn': 'ИНН',
+            'rating': 'Рейтинг',
+            'working_date': 'Дата начала сотрудничества',
+        }
+        widgets = {
+            'working_date': forms.DateInput(attrs={'type': 'date'}),
         }

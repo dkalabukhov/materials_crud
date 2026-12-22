@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Поставщики</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'catalog/styles.css' %}">
+</head>
+
+<body>
+    <div class="toolbar">
+        <h1>Поставщики</h1>
+        <div>
+            <a class="button" href="{% url 'supplier_create' %}">Добавить поставщика</a>
+            <a href="{% url 'material_list' %}">Материалы</a>
+        </div>
+    </div>
+
+    {% for supplier in suppliers %}
+    <article class="material-card">
+        <h2>{{ supplier.supplier_name }}</h2>
+        <p>Тип: {{ supplier.supplier_type|default:'—' }}</p>
+        <p>ИНН: {{ supplier.inn|default:'—' }}</p>
+        <p>Рейтинг: {{ supplier.rating|default:'—' }}</p>
+        <p>Дата начала сотрудничества: {{ supplier.working_date|default:'—' }}</p>
+        <a href="{% url 'supplier_edit' supplier.pk %}">Редактировать</a>
+        <a class="delete-link" href="{% url 'supplier_delete' supplier.pk %}">Удалить</a>
+    </article>
+    {% empty %}
+    <p>Поставщики не найдены.</p>
+    {% endfor %}
+</body>
+
+</html>

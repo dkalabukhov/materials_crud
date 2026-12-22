@@ -148,6 +148,19 @@ button:hover,
     font-size: 13px;
 }
 
+.delete-link {
+    margin-left: 12px;
+    color: #b42318;
+}
+
+.delete-button {
+    background: #b42318;
+}
+
+.delete-button:hover {
+    background: #8f1d14;
+}
+
 .calculation-error {
     color: #b42318;
 }

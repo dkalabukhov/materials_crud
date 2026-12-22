@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8">
+    <title>Удалить поставщика</title>
+    {% load static %}
+    <link rel="stylesheet" href="{% static 'catalog/styles.css' %}">
+</head>
+
+<body>
+    <section class="form-card">
+        <h1>Удалить поставщика?</h1>
+        <p>Вы действительно хотите удалить поставщика «{{ supplier.supplier_name }}»?</p>
+
+        <form method="post">
+            {% csrf_token %}
+            <button class="delete-button" type="submit">Удалить</button>
+            <a href="{% url 'supplier_list' %}">Отмена</a>
+        </form>
+    </section>
+</body>
+
+</html>

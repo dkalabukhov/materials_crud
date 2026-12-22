@@ -1,10 +1,11 @@
 import math
 from decimal import Decimal, InvalidOperation
 
+from django.db import transaction
 from django.db.models import Prefetch, Q
 from django.core.paginator import Paginator
 from django.shortcuts import get_object_or_404, redirect, render
-from .forms import MaterialForm
+from .forms import MaterialForm, SupplierForm
 from .models import Material, MaterialSupplier, MaterialType, Supplier
 
 
@@ -204,3 +205,62 @@ def material_supplier_remove(request, pk, supplier_id):
         ).delete()
 
     return redirect('material_edit', pk=material.pk)
+
+
+def material_delete(request, pk):
+    material = get_object_or_404(Material, pk=pk)
+
+    if request.method == 'POST':
+        with transaction.atomic():
+            MaterialSupplier.objects.filter(material=material).delete()
+            material.delete()
+        return redirect('material_list')
+
+    return render(request, 'material_confirm_delete.html', {'material': material})
+
+
+def supplier_list(request):
+    suppliers = Supplier.objects.all().order_by('supplier_name')
+    return render(request, 'supplier_list.html', {'suppliers': suppliers})
+
+
+def supplier_create(request):
+    if request.method == 'POST':
+        form = SupplierForm(request.POST)
+        if form.is_valid():
+            form.save()
+            return redirect('supplier_list')
+    else:
+        form = SupplierForm()
+
+    return render(request, 'supplier_form.html', {'form': form})
+
+
+def supplier_edit(request, pk):
+    supplier = get_object_or_404(Supplier, pk=pk)
+
+    if request.method == 'POST':
+        form = SupplierForm(request.POST, instance=supplier)
+        if form.is_valid():
+            form.save()
+            return redirect('supplier_list')
+    else:
+        form = SupplierForm(instance=supplier)
+
+    return render(
+        request,
+        'supplier_form.html',
+        {'form': form, 'supplier': supplier},
+    )
+
+
+def supplier_delete(request, pk):
+    supplier = get_object_or_404(Supplier, pk=pk)
+
+    if request.method == 'POST':
+        with transaction.atomic():
+            MaterialSupplier.objects.filter(supplier=supplier).delete()
+            supplier.delete()
+        return redirect('supplier_list')
+
+    return render(request, 'supplier_confirm_delete.html', {'supplier': supplier})

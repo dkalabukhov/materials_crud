@@ -11,7 +11,10 @@
 <body>
     <div class="toolbar">
         <h1>Список материалов</h1>
-        <a class="button" href="{% url 'material_create' %}">Добавить материал</a>
+        <div>
+            <a class="button" href="{% url 'material_create' %}">Добавить материал</a>
+            <a href="{% url 'supplier_list' %}">Поставщики</a>
+        </div>
     </div>
 
     <form class="filters" method="GET">
@@ -103,6 +106,7 @@
             {% endfor %}
         </p>
         <a href="{% url 'material_edit' material.pk %}">Редактировать</a>
+        <a class="delete-link" href="{% url 'material_delete' material.pk %}">Удалить</a>
     </article>
     {% endfor %}
 </body>
